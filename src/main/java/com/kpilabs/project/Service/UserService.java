@@ -1,0 +1,43 @@
+package com.kpilabs.project.Service;
+
+import com.kpilabs.project.Models.User;
+import com.kpilabs.project.Models.DefaultUser;
+import com.kpilabs.project.Models.Admin;
+
+import com.kpilabs.project.Repository.UserRepository;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class UserService {
+    private final UserRepository userRepository;
+
+    @Autowired
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+
+    @Bean
+    @Scope("prototype")
+    public DefaultUser createUser() {
+        return new DefaultUser(3, "Jack", "Richy", "jakierich1222", "mystrongpassword12");
+    }
+
+    // TODO: create admin user
+
+    //    @Bean
+    //    @Scope("prototype")
+    //    public Admin createAdmin() {
+    //        return new Admin(3, "Jack", "Richy", "jakierich1222", "mystrongpassword12");
+    //    }
+
+}
