@@ -2,7 +2,6 @@ package com.kpilabs.project.Service;
 
 import com.kpilabs.project.Models.User;
 import com.kpilabs.project.Models.DefaultUser;
-import com.kpilabs.project.Models.Admin;
 
 import com.kpilabs.project.Repository.UserRepository;
 
@@ -32,12 +31,13 @@ public class UserService {
         return new DefaultUser(3, "Jack", "Richy", "jakierich1222", "mystrongpassword12");
     }
 
-    // TODO: create admin user
-
-    //    @Bean
-    //    @Scope("prototype")
-    //    public Admin createAdmin() {
-    //        return new Admin(3, "Jack", "Richy", "jakierich1222", "mystrongpassword12");
-    //    }
+    /*
+     TODO: create admin user
+        @Bean
+        @Scope("prototype")
+        public Admin createAdmin() {
+            return new Admin(3, "Jack", "Richy", "jakierich1222", "mystrongpassword12");
+        }
+    */
 
 }
