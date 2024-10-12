@@ -2,18 +2,18 @@ package com.kpilabs.project.Models;
 
 import java.time.LocalDateTime;
 
-public abstract class Bookings {
+public abstract class Booking {
 
     private int id;
     private String bookingName;
     private LocalDateTime bookingDate;
     private User bookingOwner;
 
-    public Bookings() {
+    public Booking() {
 
     }
 
-    public Bookings(final int id, final String bookingName, final LocalDateTime bookingDate, final User bookingOwner) {
+    public Booking(final int id, final String bookingName, final LocalDateTime bookingDate, final User bookingOwner) {
         this.id = id;
         this.bookingName = bookingName;
         this.bookingDate = bookingDate;
@@ -47,6 +47,15 @@ public abstract class Bookings {
         return bookingDate;
     }
 
+    public String getBookingDateString() {
+        int year = bookingDate.getYear();
+        int month = bookingDate.getMonthValue();
+        int day = bookingDate.getDayOfMonth();
+        int hour = bookingDate.getHour();
+        int minute = bookingDate.getMinute();
+        return year + "-" + month + "-" + day + " " + hour + ":" + minute;
+    }
+
     public boolean setBookingDate(final LocalDateTime bookingDate) {
         if(bookingDate == null)
         {
@@ -59,6 +68,10 @@ public abstract class Bookings {
 
     public User getBookingOwner() {
         return bookingOwner;
+    }
+
+    public String getBookingOwnerName() {
+        return bookingOwner.getName();
     }
 
     public boolean setBookingOwner(final User bookingOwner) {
