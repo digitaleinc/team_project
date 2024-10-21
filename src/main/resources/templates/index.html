@@ -15,5 +15,13 @@
         <span th:text="${users.getPassword()}">User Password</span>
     </li>
 </ul>
+<h2>Bookings List</h2>
+<ul>
+    <li th:each="bookings : ${bookings}">
+        <span th:text="${bookings.getBookingName()}">Booking name</span> -
+        <span th:text="${bookings.getBookingDateString()}">Booking Date</span> -
+        <span th:text="${bookings.getBookingOwnerName()}">Booking's owner name</span>
+    </li>
+</ul>
 </body>
 </html>
