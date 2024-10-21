@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users</title>
+</head>
+<body>
+  <div th:if="${users.isEmpty()}">
+    <p>There is no available Users in the list</p>
+  </div>
+  <ul th:unless="${users.isEmpty()}">
+    <li th:each = "user : ${users}">
+      <p th:text = "${user.getId() + ' ' + user.getName() + ' ' + user.getSurname()}"></p>
+      <div th:if="${user != null and user instanceof T(com.kpilabs.project.Models.Admin)}">
+        <p style="color:yellowgreen;font-weight: 900;">ROLE: ADMIN</p>
+      </div>
+      <div th:if="${user != null and user instanceof T(com.kpilabs.project.Models.DefaultUser)}">
+        <p style="color:slateblue;font-style: italic;font-weight: 600;">ROLE: DEFAULT USER</p>
+      </div>
+    </li>
+  </ul>
+</body>
+</html>
