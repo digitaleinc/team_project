@@ -2,11 +2,11 @@ package com.kpilabs.project.controller;
 
 import com.kpilabs.project.Service.UserService;
 import com.kpilabs.project.Service.BookingService;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+
 
 @Controller
 public class IndexController {
@@ -25,4 +25,6 @@ public class IndexController {
         model.addAttribute("bookings", bookingService.getAllBookings());
         return "index";
     }
+
+
 }

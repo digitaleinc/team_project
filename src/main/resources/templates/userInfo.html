@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal page</title>
+</head>
+<body>
+  <div th:if="${user.isPresent()}">
+    <p>Id: <span th:text="${user.get().getId()}"></span></p>
+    <p>Name: <span th:text="${user.get().getName()}"></span></p>
+    <p>Surname: <span th:text="${user.get().getSurname()}"></span></p>
+    <p>Login: <span th:text="${user.get().getLogin()}"></span></p>
+    <div th:switch="${typeOfUser}">
+      <p th:case = "default"
+      style="font-size: 20px;color:blueviolet;font-weight: 800;"
+      >USER ACCOUNT</p>
+      <p th:case = "admin"
+      style="font-size: 20px;color:red;font-weight: 900;">
+        ADMIN ACCOUNT
+      </p>
+    </div>
+  </div>
+  <div th:unless="${user.isPresent()}">
+    <p>The user doesn't exist!</p>
+  </div>
+</body>
+</html>
