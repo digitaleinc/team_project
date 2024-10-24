@@ -31,8 +31,7 @@ public class UsersController {
     }
 
     @RequestMapping(value="/user/{id}", method = RequestMethod.GET)
-    public String userInfo(@PathVariable int id, Model model)
-    {
+    public String userInfo(@PathVariable int id, Model model) {
         Optional<User> gotUser = userService.getUserById(id);
         model.addAttribute("user", gotUser);
         String type = null;

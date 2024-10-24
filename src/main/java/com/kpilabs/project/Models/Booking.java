@@ -74,6 +74,10 @@ public abstract class Booking {
         return bookingOwner.getName();
     }
 
+    public String getBookingOwnerLogin() {
+        return bookingOwner.getLogin();
+    }
+
     public boolean setBookingOwner(final User bookingOwner) {
         if(bookingOwner == null)
         {

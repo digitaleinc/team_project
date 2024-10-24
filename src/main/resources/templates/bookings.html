@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookings</title>
+</head>
+<body>
+  <div th:if="${bookings.isEmpty()}">
+    <p>There is no available Bookings in the list</p>
+  </div>
+  <ul th:unless="${bookings.isEmpty()}">
+    <li th:each="booking : ${bookings}">
+      <p th:text = "${booking.getId() + ' ' + booking.getBookingName() + ' ' + booking.getBookingDateString() + ' ' + booking.getBookingOwnerName()}"></p>
+      <div th:if="${booking != null and booking instanceof T(com.kpilabs.project.Models.DefaultBooking)}">
+        <p style="color:slateblue;font-style: italic;font-weight: 600;">Booking Type: Default Booking</p>
+      </div>
+      <div th:unless="${booking != null}">
+        <p style="color:slateblue;font-style: italic;font-weight: 600;">Booking Type: Unknown</p>
+      </div>
+    </li>
+  </ul>
+</body>
+</html>
