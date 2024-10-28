@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create new booking</title>
+</head>
+<body>
+    <h2>Create new booking</h2>
+    <hr>
+    <form th:method="POST" th:object="${booking}" th:action="@{/bookings/}">
+        <label for="name">Name: </label>
+        <input type="text" id="name" th:field="*{bookingName}">
+
+        <br/>
+
+        <label for="bDate">Choose date: </label>
+        <input type="datetime-local" th:field="*{bookingDate}" id = "bDate">
+
+        <br/>
+
+        <label for="userSelect">Choose user for who the booking is applying: </label>
+        <select id="userSelect" th:object="${userForBook}">
+            <option th:each="item : ${users}"
+                th:value="${item}"
+                th:text="${item.getName() + ' ' + item.getSurname()}">
+            </option>
+        </select>
+
+        <br>
+
+        <input type="submit" value="Create booking">
+    </form>
+</body>
+</html>

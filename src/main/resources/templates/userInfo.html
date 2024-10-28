@@ -6,6 +6,8 @@
   <title>User Info</title>
 </head>
 <body>
+  <button><a th:href="@{/users/all}">All users</a></button>
+  <hr>
   <div th:if="${user.isPresent()}">
     <p>Id: <span th:text="${user.get().getId()}"></span></p>
     <p>Name: <span th:text="${user.get().getName()}"></span></p>
@@ -19,6 +21,25 @@
       style="font-size: 20px;color:red;font-weight: 900;">
         ADMIN ACCOUNT
       </p>
+    </div>
+  </div>
+  <br/>
+  <div th:if="${user.isPresent()}">
+    <button><a th:href="@{/users/edit/{id}(id = ${user.get().getId()})}">Edit user</a></button>
+    <br/>
+    <form th:action="@{/users/{id}(id=${user.get().getId()})}" th:method="DELETE" th:object="${user}">
+      <input type="submit" value="Delete user">
+    </form>
+    <br/>
+    <div th:if="${typeOfUser == 'default'}">
+      <form th:method = "PATCH" th:object="${user}" th:action="@{/users/makeadmin/{id}(id=${user.get().getId()})}">
+        <input type="submit" value="Make this user admin">
+      </form>
+    </div>
+    <div th:if="${typeOfUser == 'admin'}">
+      <form th:method = "PATCH" th:action="@{/users/makeuser/{id}(id=${user.get().getId()})}" th:object = "${user}">
+        <input type="submit" value="Remove admin status">
+      </form>
     </div>
   </div>
   <div th:unless="${user.isPresent()}">
