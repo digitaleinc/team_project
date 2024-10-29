@@ -19,7 +19,7 @@
     >Default Booking</p>
   </div>
   <hr>
-  <button><a th:href="@{/users/edit/{id}(id = ${booking.get().getId()})}">Edit booking</a></button>
+  <button><a th:href="@{/bookings/edit/{id}(id = ${booking.get().getId()})}">Edit booking</a></button>
   <br>
   <form th:action="@{/bookings/{id}(id=${booking.get().getId()})}" th:method="DELETE" th:object="${booking}">
     <input type="submit" value="Delete booking">
