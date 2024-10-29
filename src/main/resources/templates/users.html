@@ -11,14 +11,19 @@
   </div>
   <ul th:unless="${users.isEmpty()}">
     <li th:each = "user : ${users}">
-      <p th:text = "${user.getId() + ' ' + user.getName() + ' ' + user.getSurname()}"></p>
+      <p>Id: <span th:text="${user.getId()}"></span></p>
+      <p>Full name: <span th:text="${user.getName() + ' ' + user.getSurname()}"></span></p>
       <div th:if="${user != null and user instanceof T(com.kpilabs.project.Models.Admin)}">
         <p style="color:yellowgreen;font-weight: 900;">ROLE: ADMIN</p>
       </div>
       <div th:if="${user != null and user instanceof T(com.kpilabs.project.Models.DefaultUser)}">
         <p style="color:slateblue;font-style: italic;font-weight: 600;">ROLE: DEFAULT USER</p>
       </div>
+      <button><a th:href="@{/users/{id}(id = ${user.getId()})}">Open page</a></button>
+      <hr>
     </li>
   </ul>
+  <br/>
+  <button><a th:href="@{/users/new}">Create new user!</a></button>
 </body>
 </html>

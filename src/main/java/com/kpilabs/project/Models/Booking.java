@@ -1,5 +1,7 @@
 package com.kpilabs.project.Models;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.time.LocalDateTime;
 
 public abstract class Booking {

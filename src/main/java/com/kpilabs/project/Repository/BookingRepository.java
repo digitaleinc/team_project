@@ -8,14 +8,19 @@ import java.util.*;
 
 @Repository
 public class BookingRepository {
-    List<Booking> bookings = new ArrayList<>();
 
+    static int amountBookings = 0;
+
+    List<Booking> bookings = new ArrayList<>();
     User newUser = new DefaultUser(3, "Bogdan", "Roberts", "bogdan225", "afwawfa");
 
     public BookingRepository() {
-        bookings.add(new DefaultBooking(1, "Book1", LocalDateTime.now(), newUser));
-        bookings.add(new DefaultBooking(2, "Book2", LocalDateTime.now(), newUser));
-        bookings.add(new DefaultBooking(3, "Book3", LocalDateTime.now(), newUser));
+        bookings.add(new DefaultBooking(amountBookings + 1, "Book1", LocalDateTime.now(), newUser));
+        amountBookings++;
+        bookings.add(new DefaultBooking(amountBookings + 1, "Book2", LocalDateTime.now(), newUser));
+        amountBookings++;
+        bookings.add(new DefaultBooking(amountBookings + 1, "Book3", LocalDateTime.now(), newUser));
+        amountBookings++;
     }
 
     public List<Booking> findAll()
@@ -25,13 +30,24 @@ public class BookingRepository {
 
     public void save(Booking booking)
     {
+        amountBookings++;
+        booking.setId(amountBookings);
         bookings.add(booking);
         System.out.println("new booking was added");
     }
 
     public void delete(int id)
     {
-        bookings.removeIf(booking -> booking.getId() == id);
+        if (bookings.removeIf(booking -> booking.getId() == id)) {
+            amountBookings--;
+        }
+    }
+
+    public void update(final int id, Booking booking){
+        Booking updateBooking = this.findById(id).get();
+        updateBooking.setBookingName(booking.getBookingName());
+        updateBooking.setBookingDate(booking.getBookingDate());
+        updateBooking.setBookingOwner(booking.getBookingOwner());
     }
 
     public Optional<Booking> findById(final int id)

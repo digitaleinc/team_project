@@ -8,4 +8,8 @@ public class DefaultUser extends User {
         super(id, name, surname, login, password);
     }
 
+    public DefaultUser(){
+
+    }
+
 }

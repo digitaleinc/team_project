@@ -25,4 +25,16 @@ public class BookingService {
         return bookingRepository.findById(id);
     }
 
+    public void addBooking(final Booking booking) {
+        bookingRepository.save(booking);
+    }
+
+    public void updateBooking(final int id,final Booking booking) {
+        bookingRepository.update(id, booking);
+    }
+
+    public void deleteBooking(final int id) {
+        bookingRepository.delete(id);
+    }
+
 }

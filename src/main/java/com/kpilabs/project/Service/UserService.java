@@ -32,6 +32,26 @@ public class UserService {
         return userRepository.findById(id);
     }
 
+    public void save(User user){
+        userRepository.save(user);
+    }
+
+    public void update(User user, int id){
+        userRepository.update(id, user);
+    }
+
+    public void remove(int id){
+        userRepository.delete(id);
+    }
+
+    public void giveAdminToPerson(int id){
+        userRepository.giveAdminToPerson(id);
+    }
+
+    public void makeAdminDefault(int id){
+        userRepository.refuseAdminToPerson(id);
+    }
+
     @Bean
     @Scope("prototype")
     public DefaultUser createUser() {
