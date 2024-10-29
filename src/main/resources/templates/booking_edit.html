@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit booking</title>
+</head>
+<body>
+<h2>Edit booking <span th:text="${booking.get().getBookingName()}"></span></h2>
+
+<form th:method="PATCH" th:action="@{/bookings/{id}(id=${booking.get().getId()})}" th:object="${booking}">
+
+  <label for="name">Booking Name: </label>
+  <input type="text" th:field="*{bookingName}" id="name">
+
+  <br/>
+
+  <label for="bDate">Date: </label>
+  <input type="datetime-local" th:field="*{bookingDate}" id = "bDate">
+
+  <br/>
+
+  <label for="userSelect">User for who owns the booking: </label>
+  <select id="userSelect" th:object="${userForBook}">
+    <option th:each="item : ${users}"
+            th:value="${item}"
+            th:text="${item.getName() + ' ' + item.getSurname()}">
+    </option>
+  </select>
+
+  <hr>
+
+  <input type="submit" value="Confirm changes!">
+
+</form>
+
+</body>
+</html>
