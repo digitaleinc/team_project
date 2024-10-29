@@ -6,6 +6,8 @@
   <title>Booking Info</title>
 </head>
 <body>
+<a th:href="@{/bookings/all}">Back to all bookings</a>
+<hr>
 <div th:if="${booking.isPresent()}">
   <p>Booking ID: <span th:text="${booking.get().getId()}"></span></p>
   <p>Booking Name: <span th:text="${booking.get().getBookingName()}"></span></p>
@@ -16,6 +18,12 @@
        style="font-size: 20px;color:blueviolet;font-weight: 800;"
     >Default Booking</p>
   </div>
+  <hr>
+  <button><a th:href="@{/users/edit/{id}(id = ${booking.get().getId()})}">Edit booking</a></button>
+  <br>
+  <form th:action="@{/bookings/{id}(id=${booking.get().getId()})}" th:method="DELETE" th:object="${booking}">
+    <input type="submit" value="Delete booking">
+  </form>
 </div>
 <div th:unless="${booking.isPresent()}">
   <p>This booking doesn't exist!</p>

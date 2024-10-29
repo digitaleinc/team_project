@@ -20,7 +20,7 @@
 
   <br/>
 
-  <label for="userSelect">User for who owns the booking: </label>
+  <label for="userSelect">User for who the booking is applying: </label>
   <select id="userSelect" th:object="${userForBook}">
     <option th:each="item : ${users}"
             th:value="${item}"

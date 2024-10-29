@@ -6,22 +6,27 @@
   <title>Bookings</title>
 </head>
 <body>
-  <div th:if="${bookings.isEmpty()}">
-    <p>There is no available Bookings in the list</p>
-  </div>
-  <ul th:unless="${bookings.isEmpty()}">
-    <li th:each="booking : ${bookings}">
-      <p th:text = "${booking.getId() + ' ' + booking.getBookingName() + ' ' + booking.getBookingDateString() + ' ' + booking.getBookingOwnerName()}"></p>
-      <div th:if="${booking != null and booking instanceof T(com.kpilabs.project.Models.DefaultBooking)}">
-        <p style="color:slateblue;font-style: italic;font-weight: 600;">Booking Type: Default Booking</p>
-      </div>
-      <div th:unless="${booking != null}">
-        <p style="color:slateblue;font-style: italic;font-weight: 600;">Booking Type: Unknown</p>
-      </div>
-    </li>
-  </ul>
-  <br/>
-  <hr>
-  <button><a th:href="@{/bookings/new}">Create new booking</a></button>
+<div th:if="${bookings.isEmpty()}">
+  <p>There is no available Bookings in the list</p>
+</div>
+<ul th:unless="${bookings.isEmpty()}">
+  <li th:each="booking : ${bookings}">
+    <p>ID: <span th:text = "${booking.getId()}"></span></p>
+    <p>Name: <span th:text = "${booking.getBookingName()}"></span></p>
+    <p>Date: <span th:text = "${booking.getBookingDateString()}"></span></p>
+    <p>Booking created by: <span th:text = "${booking.getBookingOwnerLogin()}"></span></p>
+    <div th:if="${booking != null and booking instanceof T(com.kpilabs.project.Models.DefaultBooking)}">
+      <p style="color:slateblue;font-style: italic;font-weight: 600;">Booking Type: Default Booking</p>
+    </div>
+    <div th:unless="${booking != null}">
+      <p style="color:slateblue;font-style: italic;font-weight: 600;">Booking Type: Unknown</p>
+    </div>
+    <a th:href="@{/bookings/{id}(id = ${booking.getId()})}">Booking details</a>
+    <hr>
+  </li>
+</ul>
+<br/>
+<hr>
+<button><a th:href="@{/bookings/new}">Create new booking</a></button>
 </body>
 </html>
